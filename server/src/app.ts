@@ -2,7 +2,7 @@ import cors from "cors";
 import express from "express";
 import rateLimit from "express-rate-limit";
 import helmet from "helmet";
-import { config } from "./config.js";
+import { allowedClientOrigins } from "./config.js";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js";
 import { taskRouter } from "./routes/taskRoutes.js";
 
@@ -12,7 +12,7 @@ export const createApp = () => {
   app.use(helmet());
   app.use(
     cors({
-      origin: config.CLIENT_ORIGIN,
+      origin: allowedClientOrigins,
       credentials: true
     })
   );
